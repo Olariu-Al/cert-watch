@@ -1,0 +1,17 @@
+{
+  "name": "cert-watch",
+  "version": "0.1.0",
+  "description": "Expiry watch for TLS certificates kept in a 1Claw vault: reads metadata only, never decrypts, exits 1 when a cert expires soon",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "bin": { "cert-watch": "src/cert-watch.ts" },
+  "scripts": {
+    "cert-watch": "node src/cert-watch.ts",
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": { "@1claw/sdk": "^0.63.7" },
+  "devDependencies": { "@types/node": "^22.20.7", "typescript": "^5.9.3" }
+}
